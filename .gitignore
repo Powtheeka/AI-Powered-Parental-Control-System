@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environments
+.venv/
+venv/
+
+# Environment Variables
+.env
+
+# Firebase Keys
+service-account-key.json
+firebase-key.json
+
+# VS Code
+.vscode/
+
+# Build files
+.dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Cache
+.pytest_cache/

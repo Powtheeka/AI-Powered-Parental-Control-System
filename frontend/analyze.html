@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analyze Message</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>MLTC Chat Analysis</h2>
+
+<textarea id="message" placeholder="Enter message to analyze"></textarea>
+
+<br><br>
+
+<button onclick="analyzeMessage()">Analyze</button>
+
+<p id="result"></p>
+
+<script>
+
+async function analyzeMessage(){
+
+    const message = document.getElementById("message").value;
+
+    const response = await fetch("http://127.0.0.1:8000/analyze-message",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            text: message
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerText =
+        "Detected Risks: " + data.detected_risks;
+
+}
+
+</script>
+
+</body>
+</html>

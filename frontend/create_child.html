@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Child</title>
+</head>
+
+<body>
+
+<h2>Create Child Account</h2>
+
+<input type="email" id="child_email" placeholder="Child Email">
+
+<button onclick="createChild()">Create Child</button>
+
+<p id="result"></p>
+
+<script>
+
+async function createChild(){
+
+    const email = document.getElementById("child_email").value;
+
+    const token = localStorage.getItem("token");
+
+    const response = await fetch("http://127.0.0.1:8000/auth/create-child/",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json",
+            "Authorization": "Bearer " + token
+        },
+        body:JSON.stringify({
+            email:email
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerText = data.message;
+
+}
+
+</script>
+
+</body>
+</html>

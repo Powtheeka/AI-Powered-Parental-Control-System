@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic-settings  # Used for reading .env file
+sqlmodel
+asyncpg            # Async PostgreSQL driver
+firebase-admin     # For token validation
+python-dotenv      # For loading .env file (optional, pydantic-settings handles it too, but good practice)
+firebase-admin>=6.0.0
+joblib
